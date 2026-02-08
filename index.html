@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine 💖</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg,#fff1f5,#ffe4ec);
+      text-align:center;
+      color:#4b2c36;
+      overflow-x:hidden;
+    }
+
+    .page{
+      display:none;
+      min-height:100vh;
+      padding:40px 20px;
+      animation:fade 0.8s ease;
+    }
+
+    .active{display:block;}
+
+    h1{font-size:32px;}
+    h2{font-size:26px;}
+
+    img{
+      max-width:220px;
+      border-radius:16px;
+      margin:20px auto;
+      display:block;
+    }
+
+    button{
+      background:#ff5c8a;
+      color:white;
+      border:none;
+      padding:14px 26px;
+      border-radius:30px;
+      font-size:16px;
+      margin:12px;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(255,92,138,0.3);
+    }
+
+    .no-btn{
+      background:#ffd6e1;
+      color:#4b2c36;
+      position:relative;
+    }
+
+    .music-btn{
+      background:#ff7aa2;
+      margin-top:10px;
+    }
+
+    .gifts{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .gift{
+      width:90px;
+      height:90px;
+      background:#ffc1d6;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:40px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    /* 🔥 SHAKE ANIMATION */
+    .shake{
+      animation:shake 0.4s;
+    }
+
+    @keyframes shake{
+      0%{transform:rotate(0)}
+      25%{transform:rotate(6deg)}
+      50%{transform:rotate(-6deg)}
+      75%{transform:rotate(6deg)}
+      100%{transform:rotate(0)}
+    }
+
+    .gift:hover{transform:scale(1.1);}
+
+    .shayari{
+      font-size:18px;
+      line-height:1.6;
+      margin-top:40px;
+      white-space:pre-line;
+    }
+
+    @keyframes fade{
+      from{opacity:0;transform:translateY(20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* 🎉 CONFETTI */
+    .confetti{
+      position:fixed;
+      width:10px;
+      height:10px;
+      background:#ff5c8a;
+      top:-10px;
+      animation:fall linear forwards;
+      opacity:0.8;
+      border-radius:50%;
+    }
+
+    @keyframes fall{
+      to{transform:translateY(110vh);}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_4b6c7f5c5e.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>AMMUUU BABYY 💘</h1>
+
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="cute">
+
+  <h2>Will you be my Valentine? 💖</h2>
+
+  <button onclick="yesClick()">YES ✨</button>
+  <button class="no-btn" onmouseover="moveNo()">No 🙈</button>
+
+  <br>
+  <button class="music-btn" onclick="playMusic()">Play music 🎶</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <h1>YAY! YOU SAID YES 💕🥹</h1>
+  <button onclick="openGifts()">Open Gifts 🎁</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>For You 💝</h1>
+
+  <div class="gifts">
+    <div class="gift" onclick="giftClick(this,'I love you Sahib 💖')">🎁</div>
+    <div class="gift" onclick="giftClick(this,'Ammuuu baby 🫶')">🎁</div>
+    <div class="gift" onclick="giftClick(this,'Chona papa 🧸')">🎁</div>
+  </div>
+
+  <h2 id="giftText" style="margin-top:30px;"></h2>
+
+  <button onclick="finalPage()">Next 💫</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <img src="https://media.giphy.com/media/gnXG2hODaCOru/giphy.gif">
+
+  <div class="shayari">
+Teri mohabbat mein jalna bhi hai  
+Aur tujhse bachke hi chalna bhi hai  
+Kuch rang apna badalna bhi hai  
+Maine dhalna tere rang mein hai sada 💕
+  </div>
+</div>
+
+<script>
+function playMusic(){
+  document.getElementById("bgMusic").play().catch(()=>{});
+}
+
+function moveNo(){
+  const btn=document.querySelector(".no-btn");
+  btn.style.left=Math.random()*200-100+"px";
+  btn.style.top=Math.random()*200-100+"px";
+}
+
+function yesClick(){
+  confetti();
+  changePage(2);
+}
+
+function openGifts(){
+  changePage(3);
+}
+
+/* 🎁 GIFT CLICK = SHAKE + EXPLODE + MESSAGE */
+function giftClick(el,text){
+  el.classList.add("shake");
+  confetti();
+  document.getElementById("giftText").innerText=text;
+  setTimeout(()=>el.classList.remove("shake"),400);
+}
+
+function finalPage(){
+  changePage(4);
+}
+
+function changePage(num){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+}
+
+function confetti(){
+  for(let i=0;i<40;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
